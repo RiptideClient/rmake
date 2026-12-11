@@ -14,10 +14,10 @@ def main() -> None:
     with open(f"{location}/build.toml", "r") as f:
         data = f.read()
 
-    parser = Parser(data)
+    parser = Parser(location, data)
     parser.parse()
 
-    generator = Generator()
+    generator = Generator(f"{location}/CMakeLists.txt")
     generator.generate(parser.data)
 
 if __name__ == "__main__":

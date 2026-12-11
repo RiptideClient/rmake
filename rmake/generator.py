@@ -25,6 +25,9 @@ class Generator:
     def set_value(self, name: str, value: str) -> str:
         return f"set({name}, {value})\n"
 
+    def add_subdirectory(self, name: str) -> str:
+        return f"add_subdirectory({name})\n"
+
     # =============================================================
 
     # Parts
@@ -44,14 +47,37 @@ class Generator:
         text += self.blank_line()
         return text
 
-    def configuration(self, std: str, extensions: bool) -> str:
+    def configuration(self, std: int, extensions: bool) -> str:
         text = self.comment("Configuration")
         text += self.delimiter()
         text += self.blank_line()
         text += self.comment("C++")
-        text += self.set_value("CMAKE_CXX_STANDARD", std)
+        text += self.set_value("CMAKE_CXX_STANDARD", str(std))
         text += self.set_value("CMAKE_CXX_STANDARD_REQUIRED", "OFF" if extensions else "ON")
         text += self.set_value("CMAKE_CXX_EXTENSIONS", "ON" if extensions else "OFF")
+        text += self.blank_line()
+        text += self.delimiter()
+        text += self.blank_line()
+        return text
+
+    def build(self, export_compile_cmd: bool) -> str:
+        text = self.comment("Build")
+        text += self.delimiter()
+        text += self.blank_line()
+        text += self.set_value("CMAKE_EXPORT_COMPILE_COMMANDS", "ON" if export_compile_cmd else "OFF")
+        text += self.blank_line()
+        text += self.delimiter()
+        text += self.blank_line()
+        return text
+
+    def subdirs(self, names: list[str]) -> str:
+        text = self.comment("Sub directories")
+        text += self.delimiter()
+        text += self.blank_line()
+
+        for d in names:
+            text += self.add_subdirectory(d)
+
         text += self.blank_line()
         text += self.delimiter()
         text += self.blank_line()
@@ -64,5 +90,7 @@ class Generator:
             f.write(
                 self.prologue(data.project_name) +
                 self.configuration(data.cxx_std,
-                    data.cxx_extensions)
+                    data.cxx_extensions) +
+                self.build(data.export_compile_cmd) +
+                self.subdirs(data.subdirs)
             )
