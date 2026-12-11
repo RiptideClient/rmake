@@ -1,0 +1,10 @@
+[executables.riptide_client]
+sources = ["src/*.cpp"]
+includes = ["include"]
+libraries = [
+    "riptide_pch",
+    "tarwi",
+    "json",
+    "riptide_net",
+    "riptide_utils"
+]

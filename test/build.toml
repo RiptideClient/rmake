@@ -1,0 +1,54 @@
+# C++ Configuration
+[config.cxx]
+cxx_std = "c++26"
+cxx_extensions = false
+
+# Build configuration
+[build]
+export_compile_commands = true
+# $> loads strings from a file
+subdirs = ["$>components.txt", "client"]
+
+# Project dependencies
+[dependencies.tarwi]
+kind = "git"
+# the following settings are only allowed for kind="git"
+repository = "https://github.com/wither16x/tarwi"
+branch = "master"
+clone_all = false
+
+[dependencies.json]
+kind = "file"
+link = "https://github.com/nlohmann/json/releases/download/v3.12.0/json.hpp"
+
+# Project libraries
+
+[libraries.riptide_pch]
+precompiled_headers = [
+    "cstdlib",
+    "cstdint",
+    "cstddef",
+    "print",
+    "stdexcept",
+    "exception",
+    "string",
+    "vector",
+    "span",
+    "chrono",
+    "string_view",
+    "bit",
+    "utility",
+    "type_traits",
+    "sys/socket.h",
+    "unistd.h",
+    "netdb.h",
+    "string.h",
+    "arpa/inet.h",
+    "third_party/nlohmann/json.hpp"
+]
+
+[libraries.tarwi]
+includes = ["third_party/tarwi", "."]
+
+[libraries.json]
+includes = ["third_party/nlohmann"]

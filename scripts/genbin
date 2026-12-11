@@ -1,0 +1,5 @@
+main {
+    $ pyinstaller --onefile src/main.py $ failed {
+        echo("Could not create executable.");
+    }
+}

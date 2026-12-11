@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rmake"
+version = "0.0.1"
+dependencies = ["ply"]
+requires-python = ">=3.13"
+authors = [{name="Wither__"}]
+maintainers = [{name="Wither__"}]
+description = "Build manager which manages dependencies and generates CMake."
+readme = "README.md"
+license = {file = "LICENSE"}
+
+[project.urls]
+Homepage = "https://github.com/RiptideClient/rmake/blob/main/README.md"
+Repository = "https://github.com/RiptideClient/rmake"
+"Bug Tracker" = "https://github.com/RiptideClient/rmake/issues"
+
+[tool.pyright]
+venvPath = '.'
+venv = "venv"
+exclude = ["venv"]

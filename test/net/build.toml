@@ -1,0 +1,17 @@
+[libraries.riptide_net]
+sources = ["src/*.cpp"]
+includes = ["include"]
+libraries = [
+    "riptide_pch",
+    "tarwi",
+    "riptide_utils"
+]
+
+[executables.riptide_net_test]
+sources = ["test/run_tests.cpp"]
+includes = ["include", "test"]
+libraries = [
+    "riptide_net",
+    "riptide_pch",
+    "tarwi"
+]
