@@ -1,7 +1,11 @@
+# Project configuration
+[project]
+name = "riptide"
+
 # C++ Configuration
 [config.cxx]
-cxx_std = "c++26"
-cxx_extensions = false
+std = "c++26"
+extensions = false
 
 # Build configuration
 [build]

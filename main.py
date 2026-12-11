@@ -1,5 +1,6 @@
 import argparse
 from rmake.parser import Parser
+from rmake.generator import Generator
 
 def main() -> None:
     arg_parser = argparse.ArgumentParser()
@@ -15,6 +16,9 @@ def main() -> None:
 
     parser = Parser(data)
     parser.parse()
+
+    generator = Generator()
+    generator.generate(parser.data)
 
 if __name__ == "__main__":
     main()
