@@ -1,4 +1,5 @@
 import argparse
+import os
 from rmake.parser import Parser
 from rmake.generator import Generator
 
@@ -16,6 +17,10 @@ def main() -> None:
 
     parser = Parser(location, data)
     parser.parse()
+
+    os.mkdir(".rmake_dependencies")
+    for dep in parser.data.dependencies:
+        dep.download()
 
     generator = Generator(f"{location}/CMakeLists.txt")
     generator.generate(parser.data)

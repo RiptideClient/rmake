@@ -1,4 +1,5 @@
 import toml
+from rmake.dependency import Dependency
 
 class ParserData:
     def __init__(self) -> None:
@@ -7,6 +8,7 @@ class ParserData:
         self.cxx_extensions: bool = False
         self.export_compile_cmd: bool = False
         self.subdirs: list[str] = []
+        self.dependencies: list[Dependency] = []
 
 class Parser:
     def __init__(self, project_dir: str, src: str) -> None:
@@ -40,3 +42,12 @@ class Parser:
             if d.startswith("$>"):
                 self.data.subdirs[0:0] = self.parse_string_include(d[2:])
                 self.data.subdirs.remove(d)
+
+        # [dependencies.*]
+        for dep_name, dep_data in data["dependencies"].items():
+            dep_kind = dep_data["kind"]
+            dep = Dependency(dep_name, dep_kind, dep_data["link"],
+                dep_data["branch"] if dep_kind == "git" else "",
+                dep_data["clone_all"] if dep_kind == "git" else False
+            )
+            self.data.dependencies.append(dep)

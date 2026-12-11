@@ -17,7 +17,7 @@ subdirs = ["$>components.txt", "client"]
 [dependencies.tarwi]
 kind = "git"
 # the following settings are only allowed for kind="git"
-repository = "https://github.com/wither16x/tarwi"
+link = "https://github.com/wither16x/tarwi"
 branch = "master"
 clone_all = false
 
